@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eid Around the World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="starsCanvas" aria-hidden="true"></canvas>
+  <div class="moon-glow" aria-hidden="true"></div>
+  <div class="crescent" aria-hidden="true"></div>
+
+  <div class="opening-screen" id="openingScreen">
+    <div class="opening-content text-center">
+      <p class="eyebrow mb-3">Eid Around the World</p>
+      <h1 class="opening-title">One World… One Eid</h1>
+      <p class="opening-subtitle">رحلة رقمية تفاعلية لاكتشاف كيف تعيش الشعوب فرحة عيد الفطر حول العالم</p>
+      <button class="btn btn-gold mt-4 px-4 py-3" id="enterExperience">
+        <i class="fa-solid fa-earth-africa ms-2"></i>
+        ابدأ الرحلة
+      </button>
+    </div>
+  </div>
+
+  <main class="experience-shell" id="experienceShell">
+    <nav class="container py-4">
+      <div class="glass-bar d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+        <div>
+          <p class="eyebrow mb-1">Interactive Storytelling</p>
+          <h2 class="brand mb-0">Eid Around the World</h2>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <div class="stat-pill">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+            <span>Heatmap Eid</span>
+          </div>
+          <div class="stat-pill">
+            <i class="fa-solid fa-route"></i>
+            <span>Visited <strong id="visitedCount">0</strong>/<span id="totalCountries">0</span></span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <section class="container hero-section">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-5">
+          <div class="hero-copy">
+            <p class="eyebrow">ليلة العيد تتحرك عبر العالم</p>
+            <h1>مش مجرد موقع... دي رحلة مليانة مشاعر وصوت وذكريات من كل بلد.</h1>
+            <p class="hero-text">
+              اضغط على أي دولة على الكوكب، واستكشف كيف يعيش الناس صلاة العيد، الزيارات، الطعام، واللحظات التي تجعل الاحتفال مختلفًا... لكنه واحد في القلب.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <button class="btn btn-gold" id="focusGlobe">
+                <i class="fa-solid fa-globe ms-2"></i>
+                استكشف الكوكب
+              </button>
+              <button class="btn btn-outline-light" id="randomCountry">
+                <i class="fa-solid fa-wand-magic-sparkles ms-2"></i>
+                خذني لمكان مميز
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="globe-stage glass-panel" id="globeStage">
+            <div class="globe-copy">
+              <div class="live-indicator">
+                <span class="pulse"></span>
+                العيد الآن يدور حول العالم
+              </div>
+              <p class="globe-caption mb-0">الدول المتوهجة تحتفل الآن، الصفراء على وشك البدء، والهادئة أنهت الاحتفال.</p>
+            </div>
+
+            <div class="globe-wrapper" id="globeWrapper">
+              <div class="globe" id="globe">
+                <div class="globe-layer globe-shadow"></div>
+                <div class="globe-layer globe-map"></div>
+                <div class="globe-layer globe-lights"></div>
+              </div>
+              <div class="country-markers" id="countryMarkers"></div>
+            </div>
+
+            <div class="legend-grid">
+              <div class="legend-card celebrating">
+                <span class="legend-dot"></span>
+                <div>
+                  <strong>Celebrating Now</strong>
+                  <p class="mb-0">العيد في أوج فرحته</p>
+                </div>
+              </div>
+              <div class="legend-card soon">
+                <span class="legend-dot"></span>
+                <div>
+                  <strong>Starting Soon</strong>
+                  <p class="mb-0">الناس تستعد للعيد</p>
+                </div>
+              </div>
+              <div class="legend-card passed">
+                <span class="legend-dot"></span>
+                <div>
+                  <strong>Completed</strong>
+                  <p class="mb-0">الاحتفال مر وترك أثره</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container pb-5">
+      <div class="glass-panel progress-panel">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+          <div>
+            <p class="eyebrow mb-1">Exploration System</p>
+            <h3 class="mb-1">رحلتك حول العالم</h3>
+            <p class="mb-0 text-light-emphasis">كل دولة تزورها تضيف ذكرى جديدة، وعندما تكمل الجولة ستظهر لك رسالة الختام.</p>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress bg-dark-subtle">
+              <div class="progress-bar" id="explorationBar" role="progressbar" style="width: 0%"></div>
+            </div>
+            <small id="progressLabel">0% explored</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="country-experience" id="countryExperience" aria-hidden="true">
+    <div class="country-backdrop" id="countryBackdrop"></div>
+    <div class="country-content container">
+      <button class="back-button" id="backButton">
+        <i class="fa-solid fa-arrow-right-long ms-2"></i>
+        العودة إلى العالم
+      </button>
+
+      <div class="country-hero glass-panel" id="countryHero">
+        <div class="country-hero-inner">
+          <div class="country-meta">
+            <p class="eyebrow mb-2" id="countryRegion">Around the world</p>
+            <h2 id="countryName">Egypt</h2>
+            <p id="countryStory" class="country-story"></p>
+            <div class="country-status-row">
+              <div class="status-badge" id="countryStatusBadge"></div>
+              <div class="time-chip">
+                <i class="fa-regular fa-clock ms-2"></i>
+                <span id="countryTime"></span>
+              </div>
+            </div>
+          </div>
+          <div class="country-hero-image" id="countryHeroImage"></div>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-1">
+        <div class="col-lg-4">
+          <div class="info-card glass-panel h-100">
+            <div class="card-icon"><i class="fa-solid fa-mosque"></i></div>
+            <h3>Traditions</h3>
+            <p id="countryTraditions"></p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="info-card glass-panel h-100">
+            <div class="card-icon"><i class="fa-solid fa-bowl-food"></i></div>
+            <h3>Food</h3>
+            <p id="countryFood"></p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="info-card glass-panel h-100">
+            <div class="card-icon"><i class="fa-solid fa-lightbulb"></i></div>
+            <h3>Fun Fact</h3>
+            <p id="countryFact"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel atmosphere-panel mt-4">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
+          <div>
+            <p class="eyebrow mb-1">Experience Layer</p>
+            <h3 class="mb-2">Feel the Eid</h3>
+            <p class="mb-0 text-light-emphasis">زر واحد يضيف طبقة صوتية لطيفة مستوحاة من أجواء العيد لتقريب التجربة أكثر.</p>
+          </div>
+          <button class="btn btn-gold btn-lg" id="feelEidButton">
+            <i class="fa-solid fa-headphones ms-2"></i>
+            Feel the Eid
+          </button>
+        </div>
+      </div>
+
+      <div class="ending-message glass-panel mt-4" id="endingMessage">
+        <p class="eyebrow mb-2">Journey Completed</p>
+        <h3>Different cultures... One celebration ❤️</h3>
+      </div>
+    </div>
+  </section>
+
+  <script src="./script.js  "></script>
+</body>
+</html>
